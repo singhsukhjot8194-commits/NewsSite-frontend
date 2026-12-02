@@ -1,47 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://theafricadiplomat.com/</loc>
+    <loc>https://theafricadiplomat.in/</loc>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://theafricadiplomat.com/about.html</loc>
+    <loc>https://theafricadiplomat.in/about.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://theafricadiplomat.com/opportunities.html?type=Course</loc>
+    <loc>https://theafricadiplomat.in/opportunities.html?type=Course</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://theafricadiplomat.com/opportunities.html?type=Workshop</loc>
+    <loc>https://theafricadiplomat.in/opportunities.html?type=Workshop</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://theafricadiplomat.com/category.html?cat=brand</loc>
+    <loc>https://theafricadiplomat.in/category.html?cat=brand</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://theafricadiplomat.com/donate.html</loc>
+    <loc>https://theafricadiplomat.in/donate.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://theafricadiplomat.com/privacy-policy.html</loc>
+    <loc>https://theafricadiplomat.in/privacy-policy.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://theafricadiplomat.com/terms-conditions.html</loc>
+    <loc>https://theafricadiplomat.in/terms-conditions.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://theafricadiplomat.com/refund-policy.html</loc>
+    <loc>https://theafricadiplomat.in/refund-policy.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>

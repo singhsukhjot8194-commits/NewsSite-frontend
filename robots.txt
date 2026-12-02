@@ -4,4 +4,4 @@ Disallow: /admin/
 Disallow: /js/
 Disallow: /css/
 
-Sitemap: https://theafricadiplomat.com/sitemap.xml
+Sitemap: https://theafricadiplomat.in/sitemap.xml
