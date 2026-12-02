@@ -1,5 +1,5 @@
-// js/admin.js
-// Runtime configuration (loaded from ../js/config.js when present)
+// admin.js
+// Runtime configuration (loaded from config.js when present)
 const TAD_CONFIG = window.TAD_CONFIG || {};
 const PRODUCTION_BACKEND_URL = typeof TAD_CONFIG.BACKEND_URL === "string"
   ? TAD_CONFIG.BACKEND_URL.trim().replace(/\/+$/, "")
@@ -19,19 +19,19 @@ const API_URL = window.location.protocol === "file:"
 // Auth Guard
 function checkAuth() {
   const token = localStorage.getItem("adminToken");
-  const isLoginPage = window.location.pathname.includes("login.html");
+  const isLoginPage = window.location.pathname.includes("admin-login.html");
 
   if (!token && !isLoginPage) {
-    window.location.href = "login.html";
+    window.location.href = "admin-login.html";
   } else if (token && isLoginPage) {
-    window.location.href = "dashboard.html";
+    window.location.href = "admin-dashboard.html";
   }
   return token;
 }
 
 function logout() {
   localStorage.removeItem("adminToken");
-  window.location.href = "login.html";
+  window.location.href = "admin-login.html";
 }
 
 function getAuthHeaders() {
@@ -167,13 +167,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   // Page specific initialization
-  if (currentPath === "login.html") initLogin();
-  if (currentPath === "dashboard.html") initDashboard();
-  if (currentPath === "news.html") initNews();
-  if (currentPath === "opportunities.html") initOpportunities();
-  if (currentPath === "curriculum.html") initCurriculumPage();
-  if (currentPath === "registrations.html") initRegistrations();
-  if (currentPath === "local-payments.html") initLocalPaymentsPage();
+  if (currentPath === "admin-login.html") initLogin();
+  if (currentPath === "admin-dashboard.html") initDashboard();
+  if (currentPath === "admin-news.html") initNews();
+  if (currentPath === "admin-opportunities.html") initOpportunities();
+  if (currentPath === "admin-curriculum.html") initCurriculumPage();
+  if (currentPath === "admin-registrations.html") initRegistrations();
+  if (currentPath === "admin-local-payments.html") initLocalPaymentsPage();
 });
 
 // ---- Page Specific Logic ----
@@ -214,7 +214,7 @@ function initLogin() {
       }
 
       localStorage.setItem("adminToken", data.token);
-      window.location.href = "dashboard.html";
+      window.location.href = "admin-dashboard.html";
     } catch (error) {
       if (errorBox) {
         errorBox.textContent = error.message;

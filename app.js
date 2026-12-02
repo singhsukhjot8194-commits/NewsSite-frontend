@@ -1,5 +1,5 @@
-/* js/app.js */
-// Runtime configuration (loaded from js/config.js when present)
+/* app.js */
+// Runtime configuration (loaded from config.js when present)
 const TAD_CONFIG = window.TAD_CONFIG || {};
 const PRODUCTION_BACKEND_URL = typeof TAD_CONFIG.BACKEND_URL === 'string'
   ? TAD_CONFIG.BACKEND_URL.trim().replace(/\/+$/, '')
@@ -30,74 +30,74 @@ const products = [
     id: 1,
     name: "Blue T-Shirt",
     description: "Premium quality blue cotton t-shirt with The African Diplomat branding. Comfortable, durable, and perfect for everyday wear.",
-    image: "products/01_blue_tshirt_HD.png",
+    image: "01_blue_tshirt_HD.png",
     category: "Clothing"
   },
   {
     id: 2,
     name: "White T-Shirt",
     description: "Classic white t-shirt featuring our distinctive logo. Made from 100% organic cotton for superior comfort.",
-    image: "products/02_white_tshirt_HD.png",
+    image: "02_white_tshirt_HD.png",
     category: "Clothing"
   },
   {
     id: 3,
     name: "Navy Varsity Jacket",
     description: "Stylish navy varsity jacket with embroidered logo. Perfect for cooler weather and making a statement.",
-    image: "products/03_navy_varisty_jacket_HD.png",
+    image: "03_navy_varisty_jacket_HD.png",
     category: "Clothing"
   },
   {
     id: 4,
     name: "Black Hoodie",
     description: "Cozy black hoodie with front pocket and adjustable hood. Features subtle branding for a professional look.",
-    image: "products/04_black_hoodie_HD.png",
+    image: "04_black_hoodie_HD.png",
     category: "Clothing"
   },
   {
     id: 5,
     name: "Navy Cap",
     description: "Adjustable navy baseball cap with embroidered logo. One size fits all, perfect for sunny days.",
-    image: "products/05_navy_cap_HD.png",
+    image: "05_navy_cap_HD.png",
     category: "Headwear"
   },
   {
     id: 6,
     name: "Black Backpack",
     description: "Durable black backpack with multiple compartments. Ideal for work, travel, or daily commute.",
-    image: "products/06_black_backpack_HD.png",
+    image: "06_black_backpack_HD.png",
     category: "Accessories"
   },
   {
     id: 7,
     name: "Black Briefcase",
     description: "Professional black briefcase with laptop compartment. Sleek design for the modern diplomat.",
-    image: "products/07_black_briefcase_HD.png",
+    image: "07_black_briefcase_HD.png",
     category: "Accessories"
   },
   {
     id: 8,
     name: "Blue Mug",
     description: "Ceramic blue mug with logo. Perfect for your morning coffee or tea. Dishwasher and microwave safe.",
-    image: "products/08_blue_mug_HD.png",
+    image: "08_blue_mug_HD.png",
     category: "Drinkware"
   },
   {
     id: 9,
     name: "White Mug",
     description: "Elegant white ceramic mug featuring our branding. A great addition to your office or home.",
-    image: "products/09_white_mug_HD.png",
+    image: "09_white_mug_HD.png",
     category: "Drinkware"
   },
   {
     id: 10,
     name: "Branded Pens Collection",
     description: "Premium collection of three elegant branded pens - blue, black, and blue-gold. Perfect for signing important documents, daily use, or as thoughtful gifts for colleagues and dignitaries.",
-    image: "products/10_blue_branded_pen_HD.png",
+    image: "10_blue_branded_pen_HD.png",
     images: [
-      "products/10_blue_branded_pen_HD.png",
-      "products/11_black_branded_pen_HD.png",
-      "products/12_blue_gold_branded_pen_HD.png"
+      "10_blue_branded_pen_HD.png",
+      "11_black_branded_pen_HD.png",
+      "12_blue_gold_branded_pen_HD.png"
     ],
     category: "Stationery"
   },
@@ -105,7 +105,7 @@ const products = [
     id: 11,
     name: "Blue Gold Tie",
     description: "Sophisticated blue and gold patterned tie. Silk blend for a premium feel.",
-    image: "products/14_blue_gold_tie_HD.png",
+    image: "14_blue_gold_tie_HD.png",
     category: "Accessories"
   }
 ];

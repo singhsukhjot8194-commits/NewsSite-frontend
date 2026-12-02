@@ -11,6 +11,9 @@ ErrorDocument 404 /404.html
     RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+    # Route /admin and /admin/ directly to admin-login.html
+    RewriteRule ^admin/?$ /admin-login.html [L,NC]
+
     # Clean extensionless URLs (e.g., /about -> /about.html)
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME}\.html -f
@@ -38,6 +41,14 @@ RedirectMatch 404 /\.(?!well-known).*
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
     Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
 </IfModule>
+
+# Keep admin panel unindexed and uncached
+<FilesMatch "^(admin-.*\.html|admin\.js|admin\.css)$">
+    <IfModule mod_headers.c>
+        Header always set X-Robots-Tag "noindex, nofollow"
+        Header always set Cache-Control "no-store, no-cache, must-revalidate"
+    </IfModule>
+</FilesMatch>
 
 # Gzip Compression for Worldwide Delivery
 <IfModule mod_deflate.c>
