@@ -1,14 +1,20 @@
 // js/admin.js
-// CONFIGURATION: Set this to your Render backend URL when deploying!
-const PRODUCTION_BACKEND_URL = 'https://newssite-backend.onrender.com';
+// Runtime configuration (loaded from ../js/config.js when present)
+const TAD_CONFIG = window.TAD_CONFIG || {};
+const PRODUCTION_BACKEND_URL = typeof TAD_CONFIG.BACKEND_URL === "string"
+  ? TAD_CONFIG.BACKEND_URL.trim().replace(/\/+$/, "")
+  : "https://newssite-backend.onrender.com";
 
 const isLocalFrontend = ["localhost", "127.0.0.1"].includes(window.location.hostname);
 const localApiOrigin = `${window.location.protocol}//${window.location.hostname}:5000`;
+const useSameOrigin = !isLocalFrontend && (TAD_CONFIG.SAME_ORIGIN === true || PRODUCTION_BACKEND_URL === "");
 const API_URL = window.location.protocol === "file:"
   ? "http://localhost:5000/api"
   : isLocalFrontend
     ? `${localApiOrigin}/api`
-    : `${PRODUCTION_BACKEND_URL}/api`;
+    : useSameOrigin
+      ? `${window.location.origin}/api`
+      : `${PRODUCTION_BACKEND_URL}/api`;
 
 // Auth Guard
 function checkAuth() {

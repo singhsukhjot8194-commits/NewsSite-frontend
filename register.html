@@ -44,6 +44,8 @@
     </div>
   </main>
 
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
   <script>
     document.getElementById('standalone-register-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -53,14 +55,14 @@
       submitBtn.textContent = 'Submitting...';
 
       const data = {
-        name: form.name.value,
-        email: form.email.value,
-        phone: form.phone.value,
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        phone: form.phone.value.trim(),
         opportunityId: new URLSearchParams(window.location.search).get('oppId') || 'general'
       };
 
       try {
-        const response = await fetch('http://localhost:5000/api/registrations', {
+        const response = await fetch(`${API_BASE}/registrations`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data)
@@ -70,10 +72,16 @@
           form.style.display = 'none';
           document.getElementById('register-message').innerHTML = '<h3 style="color: green;">Registration Successful!</h3><p>Thank you for registering.</p>';
         } else {
-          throw new Error('Failed');
+          const errData = await response.json().catch(() => ({}));
+          throw new Error(errData.message || 'Failed');
         }
       } catch (err) {
-        document.getElementById('register-message').innerHTML = '<p style="color: red;">Error submitting form. Please try again.</p>';
+        const msgEl = document.getElementById('register-message');
+        msgEl.innerHTML = '';
+        const p = document.createElement('p');
+        p.style.color = 'red';
+        p.textContent = err.message && err.message !== 'Failed' ? err.message : 'Error submitting form. Please try again.';
+        msgEl.appendChild(p);
         submitBtn.disabled = false;
         submitBtn.textContent = 'Submit Registration';
       }
@@ -96,7 +104,7 @@
               <li><a href="category.html?cat=politics">Politics</a></li>
               <li><a href="category.html?cat=business">Business</a></li>
               <li><a href="category.html?cat=education">Education</a></li>
-$1              <li><a href="category.html?cat=breaking-news">Breaking News</a></li>
+              <li><a href="category.html?cat=breaking-news">Breaking News</a></li>
               <li><a href="category.html?cat=podcasts">Podcasts</a></li>
               <li><a href="category.html?cat=county-news">County News</a></li>
               <li><a href="category.html?cat=africa">Africa</a></li>

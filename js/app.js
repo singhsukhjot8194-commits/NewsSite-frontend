@@ -1,20 +1,27 @@
 /* js/app.js */
-// CONFIGURATION: Set this to your Render backend URL when deploying!
-const PRODUCTION_BACKEND_URL = 'https://newssite-backend.onrender.com';
+// Runtime configuration (loaded from js/config.js when present)
+const TAD_CONFIG = window.TAD_CONFIG || {};
+const PRODUCTION_BACKEND_URL = typeof TAD_CONFIG.BACKEND_URL === 'string'
+  ? TAD_CONFIG.BACKEND_URL.trim().replace(/\/+$/, '')
+  : 'https://newssite-backend.onrender.com';
 
 const isLocalFrontend = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 const localApiOrigin = `${window.location.protocol}//${window.location.hostname}:5000`;
-const API_BASE = window.location.protocol === 'file:'
-  ? 'http://localhost:5000/api'
+const useSameOrigin = !isLocalFrontend && (TAD_CONFIG.SAME_ORIGIN === true || PRODUCTION_BACKEND_URL === '');
+const activeOrigin = window.location.protocol === 'file:'
+  ? 'http://localhost:5000'
   : isLocalFrontend
-    ? `${localApiOrigin}/api`
-    : `${PRODUCTION_BACKEND_URL}/api`;
+    ? localApiOrigin
+    : useSameOrigin
+      ? window.location.origin
+      : PRODUCTION_BACKEND_URL;
+
+const API_BASE = `${activeOrigin}/api`;
 
 const getNewsImageUrl = (image) => {
   if (!image) return 'https://via.placeholder.com/400x200';
   if (image.startsWith('http://') || image.startsWith('https://')) return image;
-  const baseUrl = isLocalFrontend ? localApiOrigin : PRODUCTION_BACKEND_URL;
-  return image.startsWith('/') ? `${baseUrl}${image}` : `${baseUrl}/${image}`;
+  return image.startsWith('/') ? `${activeOrigin}${image}` : `${activeOrigin}/${image}`;
 };
 
 // Product Data

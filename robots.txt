@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /js/
+Disallow: /css/
+
+Sitemap: https://theafricadiplomat.com/sitemap.xml
