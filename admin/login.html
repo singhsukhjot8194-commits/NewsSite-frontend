@@ -3,22 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login - News Site</title>
+    <title>Admin Login - The African Diplomat</title>
     <link rel="stylesheet" href="css/admin.css">
 </head>
 <body class="login-body">
     <div class="login-card">
         <h2>Admin Login</h2>
+        <div id="loginErrorBox" style="display:none; background:#fee2e2; color:#991b1b; border:1px solid #fecaca; padding:10px 12px; border-radius:6px; margin-bottom:14px; font-size:13px; line-height:1.45;"></div>
         <form id="loginForm">
             <div class="form-group">
                 <label for="email">Email</label>
-                <input type="email" id="email" class="form-control" required>
+                <input type="email" id="email" class="form-control" autocomplete="username" required>
             </div>
             <div class="form-group">
                 <label for="password">Password</label>
-                <input type="password" id="password" class="form-control" required>
+                <input type="password" id="password" class="form-control" autocomplete="current-password" required>
             </div>
-            <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%;">Login</button>
         </form>
     </div>
     <script src="../js/config.js"></script>

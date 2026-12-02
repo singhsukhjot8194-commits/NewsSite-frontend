@@ -185,8 +185,19 @@ function initLogin() {
 
   loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const email = document.getElementById("email").value;
+    const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
+    const submitBtn = document.getElementById("loginSubmitBtn") || loginForm.querySelector('button[type="submit"]');
+    const errorBox = document.getElementById("loginErrorBox");
+
+    if (errorBox) {
+      errorBox.style.display = "none";
+      errorBox.textContent = "";
+    }
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Logging in...";
+    }
 
     try {
       const res = await fetch(`${API_URL}/admin/login`, {
@@ -194,13 +205,27 @@ function initLogin() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "Login failed");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const msg = res.status === 429
+          ? (data.message || "Too many failed login attempts. Please wait 15 minutes and try again.")
+          : (data.message || "Login failed");
+        throw new Error(msg);
+      }
 
       localStorage.setItem("adminToken", data.token);
       window.location.href = "dashboard.html";
     } catch (error) {
+      if (errorBox) {
+        errorBox.textContent = error.message;
+        errorBox.style.display = "block";
+      }
       showToast(error.message, "error");
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Login";
+      }
     }
   });
 }
