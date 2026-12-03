@@ -11,8 +11,11 @@ ErrorDocument 404 /404.html
     RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-    # Route /admin and /admin/ directly to admin-login.html
-    RewriteRule ^admin/?$ /admin-login.html [L,NC]
+    # Route /admin, /admin/, and legacy /admin/*.html URLs cleanly to flat admin-* files
+    RewriteRule ^admin/?$ /admin-login.html [L,R=302,NC]
+    RewriteRule ^admin/index\.html$ /admin-login.html [L,R=302,NC]
+    RewriteRule ^admin/(login|dashboard|news|opportunities|curriculum|registrations|local-payments)(\.html)?$ /admin-$1.html [L,R=302,NC]
+    RewriteRule ^admin/(?:css|js)/(admin\.(?:css|js))$ /$1 [L,R=302,NC]
 
     # Clean extensionless URLs (e.g., /about -> /about.html)
     RewriteCond %{REQUEST_FILENAME} !-d

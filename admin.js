@@ -17,9 +17,15 @@ const API_URL = window.location.protocol === "file:"
       : `${PRODUCTION_BACKEND_URL}/api`;
 
 // Auth Guard
+function getNormalizedAdminPage() {
+  const raw = (window.location.pathname.split("/").pop() || "").toLowerCase();
+  return raw.replace(/\.html$/, "");
+}
+
 function checkAuth() {
   const token = localStorage.getItem("adminToken");
-  const isLoginPage = window.location.pathname.includes("admin-login.html");
+  const page = getNormalizedAdminPage();
+  const isLoginPage = Boolean(document.getElementById("loginForm")) || page === "admin-login" || page === "admin";
 
   if (!token && !isLoginPage) {
     window.location.href = "admin-login.html";
@@ -117,6 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
   checkAuth();
 
   const currentPath = window.location.pathname.split("/").pop();
+  const currentPage = getNormalizedAdminPage();
   const sidebar = document.querySelector(".sidebar");
   const sidebarHeader = sidebar?.querySelector(".sidebar-header");
   const sidebarNav = sidebar?.querySelector(".sidebar-nav");
@@ -154,7 +161,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.querySelectorAll(".sidebar-nav a").forEach((link) => {
-    if (link.getAttribute("href") === currentPath) {
+    const href = (link.getAttribute("href") || "").replace(/\.html$/, "").toLowerCase();
+    if (link.getAttribute("href") === currentPath || (href && href === currentPage)) {
       link.classList.add("active");
     }
   });
@@ -166,14 +174,14 @@ document.addEventListener("DOMContentLoaded", () => {
       logout();
     });
 
-  // Page specific initialization
-  if (currentPath === "admin-login.html") initLogin();
-  if (currentPath === "admin-dashboard.html") initDashboard();
-  if (currentPath === "admin-news.html") initNews();
-  if (currentPath === "admin-opportunities.html") initOpportunities();
-  if (currentPath === "admin-curriculum.html") initCurriculumPage();
-  if (currentPath === "admin-registrations.html") initRegistrations();
-  if (currentPath === "admin-local-payments.html") initLocalPaymentsPage();
+  // Page specific initialization (works with or without .html extension)
+  if (currentPage === "admin-login" || document.getElementById("loginForm")) initLogin();
+  if (currentPage === "admin-dashboard") initDashboard();
+  if (currentPage === "admin-news") initNews();
+  if (currentPage === "admin-opportunities") initOpportunities();
+  if (currentPage === "admin-curriculum") initCurriculumPage();
+  if (currentPage === "admin-registrations") initRegistrations();
+  if (currentPage === "admin-local-payments") initLocalPaymentsPage();
 });
 
 // ---- Page Specific Logic ----

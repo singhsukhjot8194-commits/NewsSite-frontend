@@ -1,7 +1,10 @@
 {
-  "rewrites": [
-    { "source": "/admin", "destination": "/admin-login.html" },
-    { "source": "/admin/", "destination": "/admin-login.html" }
+  "redirects": [
+    { "source": "/admin", "destination": "/admin-login.html", "permanent": false },
+    { "source": "/admin/", "destination": "/admin-login.html", "permanent": false },
+    { "source": "/admin/index.html", "destination": "/admin-login.html", "permanent": false },
+    { "source": "/admin/:page(login|dashboard|news|opportunities|curriculum|registrations|local-payments).html", "destination": "/admin-:page.html", "permanent": false },
+    { "source": "/admin/:page(login|dashboard|news|opportunities|curriculum|registrations|local-payments)", "destination": "/admin-:page.html", "permanent": false }
   ],
   "headers": [
     {
